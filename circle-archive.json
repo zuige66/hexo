@@ -5,6 +5,11 @@
     "rss": "https://blog.amamo.top/rss.xml",
     "posts": [
       {
+        "title": "从平台托管到自建 VPS：用 GitHub Actions 构建并部署 Firefly",
+        "url": "https://blog.amamo.top/posts/github-actions-deploy-vps/",
+        "date": "2026-11-27T00:00:00+00:00"
+      },
+      {
         "title": "一次移动端可用性排查：从点不动的底栏到 Swup 静默失败",
         "url": "https://blog.amamo.top/posts/firefly-mobile-sidebar-swup-fixes/",
         "date": "2026-11-26T00:00:00+00:00"
@@ -97,7 +102,7 @@
     "rss": "https://lengxiqwq.com/rss.xml",
     "posts": [
       {
-        "title": "茶室点歌台：在博客里一起听歌是怎样实现的？",
+        "title": "茶室点歌台：在博客里搭建多人同步听歌系统",
         "url": "https://lengxiqwq.com/posts/%E8%8C%B6%E5%AE%A4%E7%82%B9%E6%AD%8C%E5%8F%B0%E5%9C%A8%E5%8D%9A%E5%AE%A2%E9%87%8C%E4%B8%80%E8%B5%B7%E5%90%AC%E6%AD%8C%E6%98%AF%E6%80%8E%E6%A0%B7%E5%AE%9E%E7%8E%B0%E7%9A%84/",
         "date": "2026-11-23T23:00:00+00:00"
       },
@@ -153,6 +158,56 @@
     "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4",
     "rss": "https://pureskyblog.dpdns.org/rss.xml",
     "posts": [
+      {
+        "title": "Python 网络编程（其三）：与爱音 Agent 对接的UDP 聊天器及 Streamlit 界面",
+        "url": "https://pureskyblog.dpdns.org/posts/post-20261130/",
+        "date": "2026-11-30T00:00:00+00:00"
+      },
+      {
+        "title": "Python 网络编程（其四）：TCP 概念与传输模型简介",
+        "url": "https://pureskyblog.dpdns.org/posts/post-20261130-2/",
+        "date": "2026-11-30T00:00:00+00:00"
+      },
+      {
+        "title": "Python 网络编程（其五）：TCP 客户端编写与 UDP 写法异同对比",
+        "url": "https://pureskyblog.dpdns.org/posts/post-20261130-3/",
+        "date": "2026-11-30T00:00:00+00:00"
+      },
+      {
+        "title": "Python 网络编程（其六）：TCP 服务器编写与双套接字及全返回值分析",
+        "url": "https://pureskyblog.dpdns.org/posts/post-20261130-4/",
+        "date": "2026-11-30T00:00:00+00:00"
+      },
+      {
+        "title": "Python 网络编程（其七）：TCP 的循环与多线程及爱灯双 Agent 群聊室",
+        "url": "https://pureskyblog.dpdns.org/posts/post-20261130-5/",
+        "date": "2026-11-30T00:00:00+00:00"
+      },
+      {
+        "title": "Python 网络编程（其零）：IP，网卡与端口",
+        "url": "https://pureskyblog.dpdns.org/posts/post-20261129/",
+        "date": "2026-11-29T00:00:00+00:00"
+      },
+      {
+        "title": "Python 网络编程（其一）：UDP 发送数据",
+        "url": "https://pureskyblog.dpdns.org/posts/post-20261129-2/",
+        "date": "2026-11-29T00:00:00+00:00"
+      },
+      {
+        "title": "Python 网络编程（其二）：端口绑定和接收 UDP 数据",
+        "url": "https://pureskyblog.dpdns.org/posts/post-20261129-3/",
+        "date": "2026-11-29T00:00:00+00:00"
+      },
+      {
+        "title": "Spatial-MLLM：仅用纯视觉双编码器与空间采样释放三维空间智能",
+        "url": "https://pureskyblog.dpdns.org/posts/spatial-mllm/",
+        "date": "2026-11-29T00:00:00+00:00"
+      },
+      {
+        "title": "VIMA：用多模态提示词与以物体为中心的序列决策统一通用机器人操作",
+        "url": "https://pureskyblog.dpdns.org/posts/vima/",
+        "date": "2026-11-29T00:00:00+00:00"
+      },
       {
         "title": "智能体记忆由什么组成：笔记，表示，注入，以及做梦",
         "url": "https://pureskyblog.dpdns.org/posts/components-of-agent-memory/",
@@ -774,6 +829,11 @@
     "rss": "https://aigene.studio/rss.xml",
     "posts": [
       {
+        "title": "云栖谷 · 养老生存服｜一个不催你上线的 Minecraft 小世界",
+        "url": "https://aigene.studio/posts/yunqi-valley-server/",
+        "date": "2026-11-27T13:20:00+00:00"
+      },
+      {
         "title": "免费领取 .TECH 顶级域名：GitHub 学生包福利与虚拟卡验证避坑指南",
         "url": "https://aigene.studio/posts/get-tech-free-domain-tutorial/",
         "date": "2026-10-05T00:00:00+00:00"
@@ -837,6 +897,11 @@
     "avatar": "https://x1shang.top/assets/img/x1shang-avatar.webp",
     "rss": "https://www.x1shang.top/feed",
     "posts": [
+      {
+        "title": "x1shang-11月份月报",
+        "url": "https://x1shang.top/articles/november-report/",
+        "date": "2026-11-29T16:00:00+00:00"
+      },
       {
         "title": "Two Points to the Goal: A Noise-Conditioned Mixture Density Network for Probabilistic Penalty Kick Prediction",
         "url": "https://x1shang.top/academic/two-points-to-the-goal/",
