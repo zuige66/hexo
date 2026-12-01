@@ -27,7 +27,7 @@ toc: true
 firefox
 ```
 
-```
+```text
 error: cannot communicate with server: Post "http://localhost/v2/snapctl": dial unix /run/snapd-snap.socket: connect: connection refused
 ERROR: not connected to the gnome-42-2204 content interface.
 ```
@@ -56,7 +56,7 @@ sudo journalctl -xeu snapd.service
 
 　　关键的一行是：
 
-```
+```text
 cannot run daemon: cannot read state: invalid character '\x00' in string literal
 ```
 
@@ -64,7 +64,7 @@ cannot run daemon: cannot read state: invalid character '\x00' in string literal
 
 - 坏掉的文件是：
 
-```
+```text
 /var/lib/snapd/state.json
 ```
 
