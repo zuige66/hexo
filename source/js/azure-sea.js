@@ -80,99 +80,152 @@
     'const vec3 SKY2  = vec3(0.643,0.761,0.980);',
     'const vec3 SKY3  = vec3(0.510,0.655,0.925);',
     'const vec3 SKY4  = vec3(0.404,0.565,0.851);',
+    'const vec3 SKY5  = vec3(0.318,0.486,0.796);',
     'const vec3 SEA0  = vec3(0.847,0.910,1.000);',
     'const vec3 SEA1  = vec3(0.690,0.812,0.957);',
     'const vec3 SEA2  = vec3(0.529,0.690,0.878);',
     'const vec3 SEA3  = vec3(0.396,0.565,0.769);',
     'const vec3 SEA4  = vec3(0.271,0.435,0.647);',
+    'const vec3 SEA5  = vec3(0.200,0.345,0.549);',
     'const vec3 DEEP  = vec3(0.184,0.325,0.525);',
-    // ---- 一条云/浪带：轮廓下方 [base-thick, base] 区间内叠 4 级色阶 ----
-    // 必须有下边界 (uv.y > base - thick)。原型靠 "先画的云带已被占用" 阻止后续云带
-    // 继续向下涂；GLSL 用显式下界等价实现，否则最后一层会涂满整个画面。
-    // d = 距轮廓的距离：d≈0 是云的「上沿」（受光，最亮），d≈thick 是「底部」（最暗）。
-    'void strip(inout vec3 c, vec2 uv, float base, float thick,',
-    '           float d0, float d1, float d2,',
-    '           vec3 ca, vec3 cb, vec3 cc, vec3 cd){',
-    '    if (uv.y > base || uv.y < base - thick) return;',
-    '    float d = base - uv.y;',
-    '    if (d <= d0)      { c = ca; return; }',
-    '    if (d <= d1)      { c = cb; return; }',
-    '    if (d <= d2)      { c = cc; return; }',
-    '    c = cd;',
+    // ---- 柔和多色分层（无分界线）----
+    // 目标：仿参考图——多色、层层叠叠、色块之间没有硬边分界线。
+    // 做法：不再用 strip() 的 4 档硬切，而把每条云带/浪带内部的颜色改为
+    // 在 0..1 深度上连续平滑渐变（piecewise-linear 色板），且带的上沿/下沿
+    // 用软 alpha 淡入淡出，避免任何可见的分界线。带的数量多 → "层层叠叠"；
+    // 每带扫过至少 6 个色阶 → "颜色多"。
+    'vec3 cloudRamp(float f){',
+    '    // 顶部白→底部浅蓝，7 档连续渐变',
+    '    vec3 c0=WHITE,c1=SNOW,c2=PALE,c3=SKY0,c4=SKY1,c5=SKY2,c6=SKY3;',
+    '    float t0=0.00,t1=0.18,t2=0.36,t3=0.52,t4=0.68,t5=0.82,t6=1.00;',
+    '    float r;',
+    '    if(f<t1){r=(f-t0)/(t1-t0); return mix(c0,c1,r);}',
+    '    else if(f<t2){r=(f-t1)/(t2-t1); return mix(c1,c2,r);}',
+    '    else if(f<t3){r=(f-t2)/(t3-t2); return mix(c2,c3,r);}',
+    '    else if(f<t4){r=(f-t3)/(t4-t3); return mix(c3,c4,r);}',
+    '    else if(f<t5){r=(f-t4)/(t5-t4); return mix(c4,c5,r);}',
+    '    else {r=(f-t5)/(t6-t5); return mix(c5,c6,r);}',
+    '}',
+    'vec3 seaRamp(float f){',
+    '    // 顶部白泡沫→底部深蓝，7 档连续渐变',
+    '    vec3 c0=WHITE,c1=SNOW,c2=SEA0,c3=SEA1,c4=SEA2,c5=SEA3,c6=SEA4;',
+    '    float t0=0.00,t1=0.15,t2=0.30,t3=0.48,t4=0.64,t5=0.80,t6=1.00;',
+    '    float r;',
+    '    if(f<t1){r=(f-t0)/(t1-t0); return mix(c0,c1,r);}',
+    '    else if(f<t2){r=(f-t1)/(t2-t1); return mix(c1,c2,r);}',
+    '    else if(f<t3){r=(f-t2)/(t3-t2); return mix(c2,c3,r);}',
+    '    else if(f<t4){r=(f-t3)/(t4-t3); return mix(c3,c4,r);}',
+    '    else if(f<t5){r=(f-t4)/(t5-t4); return mix(c4,c5,r);}',
+    '    else {r=(f-t5)/(t6-t5); return mix(c5,c6,r);}',
+    '}',
+    '// 把一条"云带/浪带"柔和地混入 c：base 是轮廓，thick 是带厚。',
+    '// 带内在 0..1 深度上扫过色板，软 alpha 淡入淡出 → 无分界线。',
+    'void softband(inout vec3 c, vec2 uv, float base, float thick,',
+    '              float hf, float yf, float phase, bool isSea){',
+    '    if (thick <= 0.0) return;',
+    '    float d = base - uv.y;',   // d≈0 顶(亮)，d≈thick 底
+    '    float tfrac = clamp(d / thick, 0.0, 1.0);',
+    // 用连续 fbm 轻抖宽度，让带边缘不再是平直线（但保持连续，无硬切）
+    '    float wob = (fbm(vec2(uv.x*hf + phase, uv.y*yf), 5) - 0.5)*0.5;',
+    '    tfrac = clamp(tfrac + wob*0.12, 0.0, 1.0);',
+    '    vec3 col = isSea ? seaRamp(tfrac) : cloudRamp(tfrac);',
+    // 软 alpha：上下沿各 0.12 宽区间淡入淡出
+    '    float a = clamp(tfrac/0.12, 0.0, 1.0) * clamp((1.0-tfrac)/0.12, 0.0, 1.0);',
+    '    c = mix(c, col, a);',
+    '}',
+    // ---- 唯美感：地平线柔光 ----
+    // 像远处的天光从云层缝隙里透出来，缓慢呼吸。这是"唯美"的关键一层：
+    // 它同时压住地平线附近的高对比，让天与海在视觉上融成一片。
+    'vec3 horizonGlow(vec2 uv, float hz, float t){',
+    '    float d = uv.y - hz;',
+    '    // 只在地平线上方 0~0.22 的薄层里发光，高斯衰减',
+    '    float g = exp(-pow(max(d, 0.0)/0.20, 2.0));',
+    '    // 横向再做一处偏亮的"光源感"，缓慢漂移',
+    '    float sx = 0.62 + 0.16*sin(t*0.045);',
+    '    g *= 0.72 + 0.42*exp(-pow((uv.x-sx)/0.55, 2.0));',
+    '    // 呼吸：幅度很小，避免闪烁感',
+    '    g *= 0.90 + 0.10*sin(t*0.16);',
+    '    return vec3(0.97,0.985,1.0) * g * 0.22;',
+    '}',
+    // ---- 唯美感：大气透视 ----
+    // 越靠近地平线，颜色越被"空气"冲淡（亮度抬升、饱和下降），制造纵深。
+    // dist: 到地平线的距离；range: 生效范围。clamp(1-dist/range) 为 1 时最浓。
+    // 强度要克制：0.16 会把整片蓝压成灰白，0.09 只做轻微纵深。
+    'vec3 aerial(vec3 c, float dist, float range){',
+    '    float k = clamp(1.0 - dist/range, 0.0, 1.0);',
+    '    return mix(c, vec3(0.88,0.93,0.99), k*0.09);',
+    '}',
+    // ---- 湍流卷曲：让浪脊翻涌，而不是规整的正弦 ----
+    'vec2 churn(vec2 uv, float t, float amp){',
+    '    vec2 q = uv;',
+    '    q.x += (fbm(vec2(uv.x*2.7 + t*0.055, uv.y*3.1 - t*0.028), 5) - 0.5)*amp;',
+    '    q.y += (fbm(vec2(uv.x*2.2 - t*0.046, uv.y*2.7 + 9.3), 5) - 0.5)*amp*0.62;',
+    '    return q;',
     '}',
     'vec3 skyCol(vec2 uv, float t, float hz){',
     '    float h01 = clamp((uv.y - hz) / (1.0 - hz), 0.0, 1.0);',
+    // 天空也做一次很轻的卷曲，让云的轮廓不是"横着的波浪线"
+    '    vec2 quv = churn(uv, t, 0.030);',
     '    float g = h01 + (fbm(vec2(uv.x*0.8 + t*0.002, h01*1.2), 6) - 0.5)*0.10;',
-    '    vec3 c = SKY2;',
-    '    if (g >= 0.10) c = SKY0;',
-    '    if (g >= 0.22) c = SKY1;',
-    '    if (g >= 0.38) c = SKY2;',
-    '    if (g >= 0.56) c = SKY3;',
-    '    if (g >= 0.76) c = SKY4;',
-    // 6 层云：高、慢、disp 小 → 低、快、disp 大。disp 必须大才有团块形状。
-    // 层厚与轮廓基线都收窄/上移，让蓝天占主导，云是"缀在蓝天上"而不是"盖住蓝天"。
-    // 参数：轮廓基线, disp, 层厚, 漂移速度, 三档色阶距离, 四色（上亮→底暗）
-    '    float b; float sp;',
-    '    sp = 120.0;',
-    '    b = 1.030 + (fbm(vec2(uv.x + t/sp + 3.0, uv.y), 8) - 0.5)*0.80;',
-    '    strip(c, uv, b, 0.078, 0.026, 0.050, 0.078, PALE, SKY1, SKY2, SKY3);',
-    '    sp = 78.0;',
-    '    b = 0.980 + (fbm(vec2(uv.x + t/sp + 9.0, uv.y), 8) - 0.5)*1.15;',
-    '    strip(c, uv, b, 0.086, 0.028, 0.056, 0.086, WHITE, SKY0, SKY1, SKY2);',
-    '    sp = 52.0;',
-    '    b = 0.922 + (fbm(vec2(uv.x + t/sp + 16.0, uv.y), 8) - 0.5)*1.55;',
-    '    strip(c, uv, b, 0.094, 0.030, 0.062, 0.094, SNOW, SKY1, SKY2, SKY3);',
-    '    sp = 36.0;',
-    '    b = 0.848 + (fbm(vec2(uv.x + t/sp + 23.0, uv.y), 8) - 0.5)*1.95;',
-    '    strip(c, uv, b, 0.102, 0.032, 0.068, 0.102, WHITE, SKY0, SKY1, SKY2);',
-    '    sp = 26.0;',
-    '    b = 0.760 + (fbm(vec2(uv.x + t/sp + 31.0, uv.y), 8) - 0.5)*2.35;',
-    '    strip(c, uv, b, 0.110, 0.034, 0.074, 0.110, PALE, SKY2, SKY3, SKY4);',
-    '    sp = 18.5;',
-    '    b = 0.662 + (fbm(vec2(uv.x + t/sp + 40.0, uv.y), 8) - 0.5)*2.70;',
-    '    strip(c, uv, b, 0.118, 0.036, 0.079, 0.118, SNOW, SKY1, SKY2, SKY3);',
+    // 底色：由下往上 天际线浅 → 顶部深，软渐变
+    '    vec3 c = SKY0;',
+    '    if(g>=0.14)c=SKY0; if(g>=0.26)c=SKY1; if(g>=0.40)c=SKY2;',
+    '    if(g>=0.58)c=SKY3; if(g>=0.76)c=SKY4; if(g>=0.90)c=SKY5;',
+    // 14 层软云带：高、慢、起伏小 → 低、快、起伏大。层数翻倍 = "云再密集一点"。
+    // 关键：disp 必须是层厚的 ~10 倍以上，轮廓才会大幅起伏、把色带切成一团团。
+    // 轮廓用 churn 卷曲后的 quv，云的边缘才有翻卷感而不是平滑的波浪线。
+    '    float b;',
+    '    b = 1.085 + (fbm(vec2(quv.x + t/150.0 + 3.0,  quv.y), 8)-0.5)*0.70; softband(c,quv,b,0.032,1.00,1.00,3.0,false);',
+    '    b = 1.055 + (fbm(vec2(quv.x + t/128.0 + 6.0,  quv.y), 8)-0.5)*0.85; softband(c,quv,b,0.040,1.02,1.00,6.0,false);',
+    '    b = 1.020 + (fbm(vec2(quv.x + t/110.0 + 9.0,  quv.y), 8)-0.5)*1.00; softband(c,quv,b,0.048,1.04,1.00,9.0,false);',
+    '    b = 0.982 + (fbm(vec2(quv.x + t/94.0 + 12.0,  quv.y), 8)-0.5)*1.15; softband(c,quv,b,0.056,1.06,1.01,12.0,false);',
+    '    b = 0.941 + (fbm(vec2(quv.x + t/80.0 + 15.0,  quv.y), 8)-0.5)*1.30; softband(c,quv,b,0.065,1.09,1.02,15.0,false);',
+    '    b = 0.897 + (fbm(vec2(quv.x + t/68.0 + 18.0,  quv.y), 8)-0.5)*1.45; softband(c,quv,b,0.074,1.12,1.03,18.0,false);',
+    '    b = 0.850 + (fbm(vec2(quv.x + t/58.0 + 21.0,  quv.y), 8)-0.5)*1.60; softband(c,quv,b,0.083,1.15,1.04,21.0,false);',
+    '    b = 0.800 + (fbm(vec2(quv.x + t/49.0 + 25.0,  quv.y), 8)-0.5)*1.75; softband(c,quv,b,0.092,1.19,1.05,25.0,false);',
+    '    b = 0.747 + (fbm(vec2(quv.x + t/41.0 + 29.0,  quv.y), 8)-0.5)*1.90; softband(c,quv,b,0.101,1.23,1.06,29.0,false);',
+    '    b = 0.692 + (fbm(vec2(quv.x + t/34.0 + 33.0,  quv.y), 8)-0.5)*2.05; softband(c,quv,b,0.110,1.27,1.07,33.0,false);',
+    '    b = 0.634 + (fbm(vec2(quv.x + t/28.0 + 38.0,  quv.y), 8)-0.5)*2.25; softband(c,quv,b,0.120,1.32,1.08,38.0,false);',
+    '    b = 0.573 + (fbm(vec2(quv.x + t/23.0 + 43.0,  quv.y), 8)-0.5)*2.45; softband(c,quv,b,0.130,1.38,1.09,43.0,false);',
+    '    b = 0.508 + (fbm(vec2(quv.x + t/19.0 + 49.0,  quv.y), 8)-0.5)*2.65; softband(c,quv,b,0.140,1.44,1.10,49.0,false);',
+    '    b = 0.440 + (fbm(vec2(quv.x + t/15.5 + 56.0,  quv.y), 8)-0.5)*2.85; softband(c,quv,b,0.150,1.52,1.11,56.0,false);',
     '    return c;',
     '}',
-    // ---- 海浪：完全照搬云的画法（strip 硬边色带），只换配色 ----
-    // 云 = 一条大起伏轮廓 + 下方一条色带切成 4 级硬边色阶。浪用同一套：
-    // 轮廓线 = 浪脊，色带下沿 = 浪谷。disp 必须远大于层厚（云是 ~10 倍），
-    // 否则轮廓几乎不动，每条浪都会退化成一根平直横线。
     'vec3 seaCol(vec2 uv, float t, float hz){',
     '    float d01 = clamp((hz - uv.y) / hz, 0.0, 1.0);',
-    // 海水底色：远（近地平线）浅、映天光；近（画面底部）深
-    '    float g = pow(d01, 0.55) + (fbm(vec2(uv.x*1.2 + t*0.004, d01*2.0), 6) - 0.5)*0.12;',
-    '    vec3 c = SEA1;',
-    '    if (g >= 0.08) c = SEA0;',
-    '    if (g >= 0.24) c = SEA1;',
-    '    if (g >= 0.42) c = SEA2;',
-    '    if (g >= 0.60) c = SEA3;',
-    '    if (g >= 0.80) c = SEA4;',
-    // 7 层浪：远（薄、慢、起伏小）→ 近（厚、快、起伏大），与 skyCol 完全同构。
-    // 参数：轮廓基线, disp, 层厚, 漂移速度, x 频率, y 频率, 三档色阶距离, 四色（上亮→底暗）
-    '    float b; float sp;',
-    '    sp = 150.0;',
-    '    b = hz - 0.020 + (fbm(vec2(uv.x*1.55 + t/sp + 3.0, uv.y*1.30), 8) - 0.5)*0.055;',
-    '    strip(c, uv, b, 0.026, 0.008, 0.016, 0.026, SNOW, SEA0, SEA1, SEA2);',
-    '    sp = 105.0;',
-    '    b = hz - 0.055 + (fbm(vec2(uv.x*1.45 + t/sp + 9.0, uv.y*1.25), 8) - 0.5)*0.110;',
-    '    strip(c, uv, b, 0.048, 0.015, 0.031, 0.048, WHITE, SEA0, SEA1, SEA2);',
-    '    sp = 74.0;',
-    '    b = hz - 0.105 + (fbm(vec2(uv.x*1.35 + t/sp + 16.0, uv.y*1.20), 8) - 0.5)*0.190;',
-    '    strip(c, uv, b, 0.075, 0.024, 0.049, 0.075, SNOW, SEA1, SEA2, SEA3);',
-    '    sp = 52.0;',
-    '    b = hz - 0.170 + (fbm(vec2(uv.x*1.28 + t/sp + 23.0, uv.y*1.16), 8) - 0.5)*0.300;',
-    '    strip(c, uv, b, 0.110, 0.035, 0.072, 0.110, WHITE, SEA1, SEA2, SEA3);',
-    '    sp = 36.0;',
-    '    b = hz - 0.250 + (fbm(vec2(uv.x*1.22 + t/sp + 31.0, uv.y*1.12), 8) - 0.5)*0.440;',
-    '    strip(c, uv, b, 0.155, 0.050, 0.102, 0.155, SNOW, SEA2, SEA3, SEA4);',
-    '    sp = 24.0;',
-    '    b = hz - 0.350 + (fbm(vec2(uv.x*1.16 + t/sp + 40.0, uv.y*1.08), 8) - 0.5)*0.620;',
-    '    strip(c, uv, b, 0.210, 0.068, 0.138, 0.210, WHITE, SEA2, SEA3, SEA4);',
-    '    sp = 15.0;',
-    '    b = hz - 0.470 + (fbm(vec2(uv.x*1.10 + t/sp + 50.0, uv.y*1.04), 8) - 0.5)*0.850;',
-    '    strip(c, uv, b, 0.270, 0.087, 0.178, 0.270, SNOW, SEA3, SEA4, DEEP);',
-    // 地平线处柔和过渡，避免天空与海面之间出现一条硬边
-    '    float seam = clamp((d01 - 0.045) / 0.090, 0.0, 1.0);',
+    // 海水底色：远浅近深，软渐变
+    '    float g = pow(d01, 0.55) + (fbm(vec2(uv.x*1.2 + t*0.004, d01*2.0), 6)-0.5)*0.12;',
+    '    vec3 c = SEA0;',
+    '    if(g>=0.08)c=SEA0; if(g>=0.24)c=SEA1; if(g>=0.42)c=SEA2;',
+    '    if(g>=0.60)c=SEA3; if(g>=0.80)c=SEA4; if(g>=0.92)c=SEA5;',
+    // 12 层浪：波涛汹涌。
+    // 三个要素一起上：
+    //  1) 层数 9→12，浪一层压一层 → 喧腾感；
+    //  2) disp 提到厚度的 4~6 倍，浪脊大幅起伏成峰谷，不再是横条；
+    //  3) 坐标过 churn 卷曲（近处卷得比远处狠），浪头翻卷起来才"汹涌"。
+    '    vec2 suv = churn(uv, t, 0.055);',
+    '    float b;',
+    '    b = (hz-0.026) + (fbm(vec2(suv.x*2.60 + t/180.0 + 3.0,  suv.y*1.04), 8)-0.5)*0.120; softband(c,suv,b,0.026,2.60,1.04,3.0,true);',
+    '    b = (hz-0.052) + (fbm(vec2(suv.x*2.45 + t/150.0 + 7.0,  suv.y*1.05), 8)-0.5)*0.150; softband(c,suv,b,0.033,2.45,1.05,7.0,true);',
+    '    b = (hz-0.082) + (fbm(vec2(suv.x*2.30 + t/125.0 + 11.0,  suv.y*1.06), 8)-0.5)*0.190; softband(c,suv,b,0.042,2.30,1.06,11.0,true);',
+    '    b = (hz-0.116) + (fbm(vec2(suv.x*2.16 + t/104.0 + 15.0,  suv.y*1.07), 8)-0.5)*0.235; softband(c,suv,b,0.052,2.16,1.07,15.0,true);',
+    '    b = (hz-0.154) + (fbm(vec2(suv.x*2.02 + t/86.0 + 20.0,  suv.y*1.08), 8)-0.5)*0.280; softband(c,suv,b,0.063,2.02,1.08,20.0,true);',
+    '    b = (hz-0.196) + (fbm(vec2(suv.x*1.88 + t/71.0 + 25.0,  suv.y*1.09), 8)-0.5)*0.330; softband(c,suv,b,0.075,1.88,1.09,25.0,true);',
+    '    b = (hz-0.243) + (fbm(vec2(suv.x*1.74 + t/58.0 + 30.0,  suv.y*1.10), 8)-0.5)*0.390; softband(c,suv,b,0.088,1.74,1.10,30.0,true);',
+    '    b = (hz-0.295) + (fbm(vec2(suv.x*1.60 + t/47.0 + 36.0,  suv.y*1.11), 8)-0.5)*0.460; softband(c,suv,b,0.102,1.60,1.11,36.0,true);',
+    '    b = (hz-0.353) + (fbm(vec2(suv.x*1.48 + t/38.0 + 42.0,  suv.y*1.12), 8)-0.5)*0.540; softband(c,suv,b,0.118,1.48,1.12,42.0,true);',
+    '    b = (hz-0.418) + (fbm(vec2(suv.x*1.37 + t/30.0 + 49.0,  suv.y*1.13), 8)-0.5)*0.640; softband(c,suv,b,0.136,1.37,1.13,49.0,true);',
+    '    b = (hz-0.492) + (fbm(vec2(suv.x*1.27 + t/23.0 + 57.0,  suv.y*1.14), 8)-0.5)*0.760; softband(c,suv,b,0.156,1.27,1.14,57.0,true);',
+    '    b = (hz-0.578) + (fbm(vec2(suv.x*1.18 + t/17.0 + 66.0,  suv.y*1.15), 8)-0.5)*0.900; softband(c,suv,b,0.178,1.18,1.15,66.0,true);',
+    // 浪尖泡沫：在很浅的深度上再提一层白，做出碎浪飞沫
+    '    float foamN = fbm(vec2(suv.x*5.5 + t*0.06, suv.y*5.0 - t*0.04), 5);',
+    '    float foam = smoothstep(0.66, 0.80, foamN) * clamp(1.0 - d01*0.5, 0.0, 1.0);',
+    '    c = mix(c, vec3(1.0,1.0,1.0), foam*0.30);',
+    // 近处再压一层深蓝，增加层次与"颜色多"
+    '    float near = pow(d01, 0.7);',
+    '    c = mix(c, DEEP, near*0.30);',
+    // 地平线柔和过渡
+    '    float seam = clamp((d01 - 0.04) / 0.09, 0.0, 1.0);',
     '    c = mix(SEA0, c, seam);',
     '    return c;',
     '}',
@@ -180,6 +233,11 @@
     '    vec2 uv = fragCoord/iResolution.y;',
     '    float hz = uHorizon;',
     '    vec3 c = (uv.y >= hz) ? skyCol(uv, iTime, hz) : seaCol(uv, iTime, hz);',
+    // 唯美层 1：大气透视 —— 越远越被天光冲淡，形成空气纵深
+    '    float far = abs(uv.y - hz);',
+    '    c = aerial(c, far, 0.25);',
+    // 唯美层 2：地平线柔光，天海在交界处融成一片
+    '    c += horizonGlow(uv, hz, iTime);',
     // 四角暗角，与 cloud-sea.js 的 vignettCorrection 一致（无曝光脉动）
     '    vec2 v = fragCoord/iResolution.xy;',
     '    c *= 0.5 + 0.5*pow(16.0*v.x*v.y*(1.0-v.x)*(1.0-v.y), 0.2);',
