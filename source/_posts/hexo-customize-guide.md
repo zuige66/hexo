@@ -887,6 +887,21 @@ EOF
 - 验证前端改动**必须带 `?v=<hash>` 请求线上文件**，不带 `?v=` 会命中 Cloudflare 边缘 4 小时缓存，看到的是旧版，容易误判「改了没生效」。
 - **调试手法**：这个页面 WebGL 太吃资源，Playwright 反复崩。改用「无头 Chrome + 自驱动测试页」——把 `cf-comments.js`/`css` 拷到临时目录，写一个只含 `<div id="cf-comments" data-api="" data-sitekey="">` 的页面，脚本里 stub `window.fetch` 返回假评论、点提交、把断言写进 `<pre>`，再 `chrome --headless=new --dump-dom` 抓结果。要看真实主题样式就在 `public/` 起个静态服务器，把 `guestbook/index.html` 复制一份注入 stub（注意无头 Chrome 最小窗宽约 500px，测 375px 用 `<iframe width="375">` 套一层）。
 
+## 二十三、六级真题资源包（下载专区）
+
+　　静态资源放在 `source/downloads/`，Hexo 生成时原样拷到 `public/downloads/`，线上路径为 `https://blog.zuiges.com/downloads/...`。目前真题包集中在 `source/downloads/cet6/`：
+
+| 文件 | 内容 | 对应文章 |
+|------|------|----------|
+| `cet6-real-papers-2024.6-2026.6.zip` | 5 考期 × 3 套 = 15 套整卷 PDF（约 3.8MB） | 《六级翻译真题精讲（2024.6–2026.6）》 |
+| `cet6-real-papers-2023.zip` | 2023.6 + 2023.12 各 3 套 = 6 套整卷 PDF（约 24MB） | 无（独立下载包，未挂文章） |
+
+**命名/打包约定**：压缩包内按考期分文件夹（`2023年6月/`、`2023年12月/`），每个 PDF 命名为 `英语六级2023年6月第1套真题（整卷）.pdf` 这种格式，与各套文章里的下载链接保持一致。新增考期时照此扩展。
+
+**2023 包的来源（2026-12-02 采集）**：新疆第二医学院语言文化部官方附件页 `https://www.xjsmc.edu.cn/yywhb/info/1081/1510.htm`，6 个六级 PDF 直链（`download.jsp?...&wbfileid=11994559~11994561` 为 2023.6 三套，`11994564~11994566` 为 2023.12 三套）。下载时需带 `-A "Mozilla/5.0" -e 该页URL` 的 Referer；12 月三套为内嵌图片的 PDF（单套 7–9MB），体积大属正常。已用 pypdf 抽取每套首页文字核对考期/套次无误。
+
+**发布流程**：新增静态资源只需把文件放进 `source/downloads/cet6/`，`git push origin main` 后 Actions 自动部署；`?v=N` 那套缓存规则只针对 CSS/JS，下载包 URL 不带版本号，更新时注意浏览器/CDN 可能缓存旧包（同名覆盖时可在链接后加 `?v=` 破坏符）。
+
 ## 总结
 
 　　核心就两个文件：
