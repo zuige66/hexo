@@ -869,6 +869,7 @@ EOF
 - **主题接入点**：`themes/fluid/layout/_partials/comments/cf_comments.ejs`，读 `theme.cf_comments` 的 `api` / `site_key` / `page_size`。三处评论入口（文章、`source/guestbook/index.md` 的 `comment:`、`links.comments.type`）都设为 `cf_comments`。
 - **软导航兼容**：JS 监听 `softnav:loaded` 事件重新初始化，软导航进友链/留言页时评论区不会出现空白。
 - **历史留言**：已把 Giscus 的 6 条评论用 `tools/import_giscus.py` 转成 SQL 导入 D1，带「历史留言」标记和原 GitHub 头像。
+- **提示文案只说「支持 Markdown 格式」**：`cf-comments.js` 的 textarea placeholder 不逐一列举粗体 / 代码 / 链接示例，避免文案承诺和实际支持范围对不上。实际渲染按 Worker 端白名单（代码块 / 粗体 / 斜体 / 链接，详见 `cf-worker/README.md`）实现。
 - **API 走同域**：`cf_comments.api` 设 `/api` 相对路径，Worker 绑了 `blog.zuiges.com/api/*` route。不要用 `comments.zuiges.com` 子域——教育网 DNS 同步新 CNAME 会滞后，浏览器报 `Failed to fetch`（服务端其实是好的）。`apiUrl()` 函数会去掉 `/api` + `/api/comments` 的重复前缀。
 - **校验提示自己画**：表单加了 `novalidate`、输入框**不能带 `required`**，校验全部在 `submit()` 里按字段顺序做（昵称 → 邮箱 → 内容），出错时给输入框加 `.cfc-invalid` 描红并聚焦，文案写进按钮左侧的 `.cfc-msg`。浏览器原生校验气泡是系统 UI，文案固定成「请填写此字段。」，既改不了也说不出是哪个字段，和主题不搭。
 - **右下角悬浮按钮的定位前提**：按钮用 `position: absolute` 挂在 `.cfc-editor` 上，所以 `.cfc-editor` 的高度必须**严格等于** textarea 的高度。两处坑都要治：① textarea 自带的 `margin-bottom: .6rem` 要挪到 `.cfc-editor` 上，否则父容器比 textarea 高 9.6px，按钮会从底边框漏出去（实测溢出 5px）；② textarea 默认是 `inline-block`，底部会多出行盒下沿的空隙（约 5px），必须 `display: block`。改完用 `getBoundingClientRect()` 核对按钮与 textarea 的 `bottom`/`right` 差值应约等于 `-.65rem`。
@@ -927,6 +928,16 @@ class C key;
 **红线（8.14 语法坑）**：`class` 语句多个节点必须用逗号分隔（`class A,B,C normal;`），写成空格分隔（`class A B C normal;`）会报 `Syntax error in graph mermaid version 8.14.0`。虚线带文字用 `-. 文字 .->` 这种带空格的写法。改完配置按惯例 `rm -f db.json` 全量 generate，否则 theme config 变了增量不生效。
 
 **验证手法**：在 `public/` 起静态服务，用无头 Chrome `--headless=new --virtual-time-budget=15000 --dump-dom` 抓页面，数 `grep -o '<svg' | wc -l` 应为图表数，`grep 'Syntax error in graph'` 应为 0，再 grep `#c0392b` 与 `#4b4b4b` 确认红灰配色生效。比截图更快，也不会因为 banner 太高看不到图。
+
+## 二十五、模板分支（template）同步（2026-12-02）
+
+　　`template` 分支是从 `main` 剥离文章和个人信息得到的整站模板，用于复用二改主题、脚本和配置。它**不会自动跟随 main**，框架有大改动后要手动同步一次。
+
+**同步原则**：只带框架文件——`.github/`、`scripts/`、`cf-worker/`、`tools/` 里的通用脚本、`source/css/`、`source/js/`、`themes/fluid/`、`_config.yml`、`_config.fluid.yml`、`package.json` 等；**不带** `source/_posts/`、`source/img/`、`source/downloads/`、`source/_data/moments.yml`、`circle*.json` 这些个人内容。
+
+**个人信息要占位**：从 main 同步 `_config.yml` / `_config.fluid.yml` / `source/CNAME` 等配置时，站点名、域名、头像、友链、`cf_comments.api` / `site_key`、CF 账号信息都要恢复成模板占位值（标题 `Your Blog`、域名 `https://example.com` 等），别把私人域名和密钥带进模板。
+
+**2026-12-02 同步范围**：CF 评论整套（前端 + Worker 后端 + 主题接入）、`scripts/` 下的构建脚本、`soft-nav.js` / `moments.js` / `links-copy.js` / `hover-intent.js` / `azure-sea.js` 等前端脚本、主题模板（banner / toc / links / archive-list / plugins）、配置与 CSS，以及评论框「支持 Markdown 格式」的提示文案。
 
 ## 总结
 

@@ -105,7 +105,7 @@
         '<div class="cfc-editor">' +
           '<textarea id="cfc-content" name="content" maxlength="2000" rows="4" ' +
             'aria-label="评论内容（必填）" ' +
-            'placeholder="说点什么吧…（支持 **粗体**、`代码`、[链接](https://…)）"></textarea>' +
+            'placeholder="说点什么吧…（支持 Markdown 格式）"></textarea>' +
           '<div class="cfc-editor-bar">' +
             '<span class="cfc-msg" id="cfc-msg" role="status" aria-live="polite"></span>' +
             '<button type="submit" id="cfc-submit">发表评论</button>' +
