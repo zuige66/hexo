@@ -1,8 +1,9 @@
 ---
 title: Linux折腾记录
 date: 2026-12-02 16:07:00
-updated: 2026-12-02 16:44:00
+updated: 2026-12-02 17:02:00
 description: 五段 Linux 排障与配置实录，覆盖内存识别、输入法切换、/home 迁移机械盘、Firefox 与字体故障、AMD 平台待机死机，配流程图、对照表与可复现命令。
+mermaid: true
 tags:
   - Linux
   - Ubuntu
@@ -18,7 +19,18 @@ toc: true
 
 　　这台机器装的是 Ubuntu，排查过程中同时涉及 Windows 双系统和底层 BIOS 设置。五段问题彼此独立，但思路完全一致：先用命令确认现象，再顺着报错定位原因，最后用可复现的验证收尾。
 
-![每段排障的统一路径](/img/linux-troubleshooting/flow-method.svg)
+```mermaid
+graph LR
+    A[确认现象] --> B[定位原因]
+    B --> C[执行修复]
+    C --> D[验证闭环]
+    D -. 失败时回到第一步 .-> A
+
+    classDef key fill:#fff,stroke:#c0392b,stroke-width:2px,color:#c0392b;
+    classDef normal fill:#f5f5f5,stroke:#4b4b4b,stroke-width:1px,color:#1a1a1a;
+    class A,B,C normal;
+    class D key;
+```
 
 　　下面把每段过程整理成能照着做的步骤，命令、输出和参数都按当时的终端记录保留。
 
@@ -32,7 +44,23 @@ toc: true
 - 确认命令：`sudo dmidecode -t 17` 查槽位，`free -h` 查可用容量。
 - 实际输出：`dmidecode -t 17` 只显示 DIMM_A2 一条 4GB Kingston DDR3 1333，其余三个槽位全部显示 `Size: No Module Installed`；`free -h` 同样只有 4GB。命令只是如实转达 BIOS 的判断，问题不在系统层。
 
-![内存只认一条的排查路径](/img/linux-troubleshooting/flow-ram.svg)
+```mermaid
+graph TD
+    A[free -h 只看到 4GB<br/>实际装了 8GB] --> B[sudo dmidecode -t 17<br/>软件层确认]
+    B --> C[三个槽位显示 No Module Installed<br/>BIOS 自检没读到 SPD]
+    C --> D[断电取出内存条<br/>橡皮擦擦金手指两面]
+    D --> E[重新插回并扣紧卡扣]
+    E --> F{再跑 dmidecode 和 free -h}
+    F -->|识别到两条 4GB| G[修复完成<br/>建议定期清灰]
+    F -->|仍然只认一条| H[单条轮换 互换槽位<br/>做交叉测试]
+
+    classDef key fill:#fff,stroke:#c0392b,stroke-width:2px,color:#c0392b;
+    classDef normal fill:#f5f5f5,stroke:#4b4b4b,stroke-width:1px,color:#1a1a1a;
+    classDef warn fill:#fff,stroke:#c0392b,stroke-width:1px,color:#c0392b;
+    class D,E key;
+    class A,B,C,F,G normal;
+    class H warn;
+```
 
 ### 原因
 
@@ -143,7 +171,19 @@ mount | grep home
 - 适用环境：Ubuntu GNOME 桌面，Firefox 为 Snap 包，网络环境使用代理。
 - 故障链路：桌面打不开 → 终端看报错 → 查 snapd 日志 → 定位损坏文件 → 修复并验证。
 
-![Firefox 闪退的定位链路](/img/linux-troubleshooting/flow-snap.svg)
+```mermaid
+graph TD
+    A[桌面点 Firefox 图标<br/>图标转圈后消失] --> B[终端运行 firefox<br/>看到 connection refused]
+    B --> C[journalctl -u snapd<br/>查服务日志]
+    C --> D[定位 state.json 损坏<br/>invalid character 报错]
+    D --> E[备份损坏文件<br/>重启 snapd]
+    E --> F[status 显示 active<br/>Firefox 能打开]
+
+    classDef key fill:#fff,stroke:#c0392b,stroke-width:2px,color:#c0392b;
+    classDef normal fill:#f5f5f5,stroke:#4b4b4b,stroke-width:1px,color:#1a1a1a;
+    class D,E key;
+    class A,B,C,F normal;
+```
 
 ### Firefox 闪退的定位与修复
 
@@ -198,7 +238,19 @@ fc-list :lang=zh
 - 适用环境：华硕 AM3+ 平台，Windows 与 Ubuntu 双系统，游戏后待机出现死机、外设无响应。
 - 先改 BIOS，再观察两个系统，最后按系统分别补配置。
 
-![待机死机的分层排查顺序](/img/linux-troubleshooting/flow-amd.svg)
+```mermaid
+graph TD
+    A[游戏后待机死机<br/>外设无响应] --> B[第一步 BIOS 层<br/>关 C6 Mode / PowerNow / APM]
+    B --> C[第二步 观察 Windows 和 Ubuntu<br/>Windows 稳了 Ubuntu 还死机吗]
+    C -->|否| D[BIOS 设置已解决<br/>保持现状]
+    C -->|是| E[第三步 Ubuntu 层<br/>PowerMizer / pcie_aspm / S0ix]
+    E --> F[查看 dmesg 日志<br/>定位剩余问题]
+
+    classDef key fill:#fff,stroke:#c0392b,stroke-width:2px,color:#c0392b;
+    classDef normal fill:#f5f5f5,stroke:#4b4b4b,stroke-width:1px,color:#1a1a1a;
+    class B,E key;
+    class A,C,D,F normal;
+```
 
 ### BIOS 层设置
 

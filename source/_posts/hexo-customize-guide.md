@@ -902,6 +902,32 @@ EOF
 
 **发布流程**：新增静态资源只需把文件放进 `source/downloads/cet6/`，`git push origin main` 后 Actions 自动部署；`?v=N` 那套缓存规则只针对 CSS/JS，下载包 URL 不带版本号，更新时注意浏览器/CDN 可能缓存旧包（同名覆盖时可在链接后加 `?v=` 破坏符）。
 
+## 二十四、Mermaid 流程图（2026-12-02 开启）
+
+　　主题 Fluid 内置 Mermaid 支持，但默认关闭。2026-12-02 起在 `_config.fluid.yml` 的 `post.mermaid` 里设为 `enable: true` + `specific: true`，只有 front-matter 带 `mermaid: true` 的文章才会加载脚本，其他页面零开销。CDN 走 `https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js`，实测可达。
+
+**用法**：在文章里写 ` ```mermaid ` 代码块，front-matter 加 `mermaid: true`。例如：
+
+```text
+graph TD
+    A[现象] --> B{判断}
+    B -->|是| C[处理]
+    B -->|否| D[换方向]
+```
+
+**配色约定**：`post.mermaid.options` 已设为 `theme: 'base'` + 一套 `themeVariables`，基调是黑白灰（白底、深灰边、深灰字、灰线），红色留给图内 `classDef` 高亮关键节点。写新图时按这个约定，不要用 Mermaid 默认的紫色和黄色。图内高亮写法：
+
+```text
+classDef key fill:#fff,stroke:#c0392b,stroke-width:2px,color:#c0392b;
+classDef normal fill:#f5f5f5,stroke:#4b4b4b,stroke-width:1px,color:#1a1a1a;
+class A,B normal;
+class C key;
+```
+
+**红线（8.14 语法坑）**：`class` 语句多个节点必须用逗号分隔（`class A,B,C normal;`），写成空格分隔（`class A B C normal;`）会报 `Syntax error in graph mermaid version 8.14.0`。虚线带文字用 `-. 文字 .->` 这种带空格的写法。改完配置按惯例 `rm -f db.json` 全量 generate，否则 theme config 变了增量不生效。
+
+**验证手法**：在 `public/` 起静态服务，用无头 Chrome `--headless=new --virtual-time-budget=15000 --dump-dom` 抓页面，数 `grep -o '<svg' | wc -l` 应为图表数，`grep 'Syntax error in graph'` 应为 0，再 grep `#c0392b` 与 `#4b4b4b` 确认红灰配色生效。比截图更快，也不会因为 banner 太高看不到图。
+
 ## 总结
 
 　　核心就两个文件：
