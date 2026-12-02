@@ -231,20 +231,26 @@ font:
   letter_spacing: 0.02em
   code_font_size: 85%
 
+# 注意：下面各项的 `?v=N` 只是占位符，构建时由 scripts/asset-version.js
+# 按文件内容 hash 自动替换成 ?v=<hash>；改 CSS/JS 后不必手动递增版本号。
+# 但新增自定义 CSS/JS 仍要登记到 custom_js / custom_css，否则页面不会引用。
 # 指定自定义 .js 文件路径，支持列表；路径是相对 source 目录，如 /js/custom.js 对应存放目录 source/js/custom.js
 # Specify the path of your custom js file, support list. The path is relative to the source directory, such as `/js/custom.js` corresponding to the directory `source/js/custom.js`
 custom_js:
   - /js/site-interactions.js?v=3
-  - /js/cloud-sea.js?v=9
-  - /js/soft-nav.js?v=5
+  - /js/cloud-sea.js?v=10
+  - /js/soft-nav.js?v=7
   - /js/moments.js?v=2
+  - /js/hover-intent.js?v=1
+  - /js/cf-comments.js?v=1
 
 # 指定自定义 .css 文件路径，用法和 custom_js 相同
 # The usage is the same as custom_js
 custom_css:
   - /css/home-sidebar.css?v=7
-  - /css/site-motion.css?v=18
+  - /css/site-motion.css?v=19
   - /css/moments.css?v=3
+  - /css/cf-comments.css?v=1
 
 # 网页访问统计
 # Analysis of website visitors
@@ -522,7 +528,9 @@ index:
   # 头图黑色蒙版的不透明度，available: 0 - 1.0，1 是完全不透明
   # Opacity of the banner mask, 1.0 is completely opaque
   # Available: 0 - 1.0
-  banner_mask_alpha: 0.3
+  # 「云海」场景整体偏亮，0.3 的黑蒙版会把云压成灰；保持 0.12 保通透，
+  # 标题可读性改由 .banner-text-shadow 的文字阴影保证（见 site-motion.css）。
+  banner_mask_alpha: 0.12
 
   # 首页副标题的独立设置
   # Independent config of home page subtitle
@@ -754,11 +762,12 @@ post:
   math:
     # 开启后文章默认可用，自定义页面如需使用，需在 Front-matter 中指定 `math: true`
     # If you want to use math on the custom page, you need to set `math: true` in Front-matter
-    enable: false
+    # 开启后文章默认可用；配合下方 specific: true，只有 front-matter 带 math: true 的文章才加载公式脚本
+    enable: true
 
     # 开启后，只有在文章 Front-matter 里指定 `math: true` 才会在文章页启动公式转换，以便在页面不包含公式时提高加载速度
     # If true, only set `math: true` in Front-matter will enable math, to load faster when the page does not contain math
-    specific: false
+    specific: true
 
     # Options: mathjax | katex
     engine: mathjax
@@ -768,23 +777,43 @@ post:
   mermaid:
     # 开启后文章默认可用，自定义页面如需使用，需在 Front-matter 中指定 `mermaid: true`
     # If you want to use mermaid on the custom page, you need to set `mermaid: true` in Front-matter
-    enable: false
+    # 开启后文章默认可用；只有 front-matter 带 mermaid: true 的文章才加载脚本，其他页面零开销
+    enable: true
 
     # 开启后，只有在文章 Front-matter 里指定 `mermaid: true` 才会在文章页启动公式转换，以便在页面不包含公式时提高加载速度
     # If true, only set `mermaid: true` in Front-matter will enable mermaid, to load faster when the page does not contain mermaid
-    specific: false
+    specific: true
 
     # See: http://mermaid-js.github.io/mermaid/
-    options: { theme: 'default' }
+    # 统一配色：黑白灰为主，红色留给图内关键节点的 classDef 高亮
+    options:
+      theme: 'base'
+      themeVariables:
+        background: '#ffffff'
+        primaryColor: '#ffffff'
+        primaryTextColor: '#1a1a1a'
+        primaryBorderColor: '#4b4b4b'
+        lineColor: '#666666'
+        secondaryColor: '#f5f5f5'
+        tertiaryColor: '#e8e8e8'
+        textColor: '#1a1a1a'
+        mainBkg: '#ffffff'
+        border1: '#4b4b4b'
+        border2: '#8a8a8a'
+        arrowheadColor: '#666666'
+        fontFamily: 'inherit'
+        fontSize: '15px'
 
   # 评论插件
   # Comment plugin
   comments:
-    enable: true
+    # 模板默认关闭：自建评论区要先部署 Cloudflare Worker（见 cf-worker/README.md）并填 site_key。
+    # 不用评论保持 false 即可，不会报错；启用后 type 选 cf_comments，或改回 giscus 并填下方 giscus 段。
+    enable: false
     # 指定的插件，需要同时设置对应插件的必要参数
     # The specified plugin needs to set the necessary parameters at the same time
-    # Options: utterances | disqus | gitalk | valine | waline | changyan | livere | remark42 | twikoo | cusdis | giscus | discuss
-    type: giscus
+    # Options: utterances | disqus | gitalk | valine | waline | changyan | livere | remark42 | twikoo | cusdis | giscus | discuss | cf_comments
+    type: cf_comments
 
 
 #---------------------------
@@ -947,6 +976,14 @@ giscus:
   input-position: top
   lang: zh-CN
 
+# 自建评论区（Cloudflare Workers + D1）
+# 部署说明见 cf-worker/README.md；api 填 Worker 域名（同域可用 /api），site_key 填 Turnstile 站点密钥。
+# 两项留空时前端仍会渲染评论框但请求会失败，所以未部署前请保持上面 comments.enable: false。
+cf_comments:
+  api: /api
+  site_key: ""
+  page_size: 20
+
 # Discuss
 # 多平台、多数据库、自托管、免费开源评论系统
 # Self-hosted, small size, multi-platform, multi-database, free and open source commenting system
@@ -1098,11 +1135,13 @@ links:
   # 评论插件
   # Comment plugin
   comments:
-    enable: true
+    # 模板默认关闭：自建评论区要先部署 Cloudflare Worker（见 cf-worker/README.md）并填 site_key。
+    # 不用评论保持 false 即可，不会报错；启用后 type 选 cf_comments，或改回 giscus 并填下方 giscus 段。
+    enable: false
     # 指定的插件，需要同时设置对应插件的必要参数
     # The specified plugin needs to set the necessary parameters at the same time
-    # Options: utterances | disqus | gitalk | valine | waline | changyan | livere | remark42 | twikoo | cusdis | giscus | discuss
-    type: giscus
+    # Options: utterances | disqus | gitalk | valine | waline | changyan | livere | remark42 | twikoo | cusdis | giscus | discuss | cf_comments
+    type: cf_comments
 
 
 #---------------------------

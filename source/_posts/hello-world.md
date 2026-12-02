@@ -45,4 +45,4 @@ hexo deploy          # 部署（需先在 _config.yml 配置 deploy.repo）
 
 ## 更多说明
 
-完整的模板使用说明见仓库根目录的 [README.md](https://github.com/zuige66/hexo/blob/template/README.md)。
+完整的模板使用说明见仓库根目录的 [README.md](https://github.com/<你的用户名>/<你的仓库>/blob/template/README.md)。

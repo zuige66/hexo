@@ -18,6 +18,12 @@
   var POST_RE = /^\/\d{4}\/\d{2}\//; // Hexo permalink: :year/:month/:day/:title/
   var SKIP_RE = /^(mailto:|tel:|javascript:)/i;
 
+  // 记录「上一次稳定位置」的 pathname+search（不含 hash）。
+  // 用途：hash 变化（目录锚点跳转）也会触发 popstate，但那不是换页——
+  // 若不排除，文章页会被 POST_RE 判定为真而整页 reload，把目录跳转的滚动位置拉回 0。
+  function locKey() { return location.pathname + location.search; }
+  var lastKey = locKey();
+
   // 注入正文淡入样式（尊重系统减弱动效）
   var style = document.createElement('style');
   style.textContent =
@@ -61,6 +67,20 @@
     var fromB = doc.querySelector('#banner');
     var toB = document.querySelector('#banner');
     if (fromB && toB && fromB.style.backgroundImage) toB.style.backgroundImage = fromB.style.backgroundImage;
+    // 文章 banner 的元信息（作者/日期/字数/阅读时长）：只有文章页渲染，
+    // 首页等非文章页没有。软导航回首页时必须整块移除，否则会残留上一篇的字数与阅读时长
+    // （用户反馈：首页 banner 出现「11k 字 / 93 分钟」）。
+    // 包容器 id 见 banner.ejs 的 #banner-post-meta。
+    var fromMeta = doc.getElementById('banner-post-meta');
+    var toMeta = document.getElementById('banner-post-meta');
+    if (!fromMeta && toMeta) {
+      toMeta.remove();
+    } else if (fromMeta && !toMeta) {
+      var metaHost = document.querySelector('#banner .banner-text');
+      if (metaHost) { metaHost.appendChild(document.importNode(fromMeta, true)); }
+    } else if (fromMeta && toMeta) {
+      toMeta.parentNode.replaceChild(document.importNode(fromMeta, true), toMeta);
+    }
     // 滚动箭头：仅 banner ≥80vh 的页面（首页）由 banner.ejs 渲染该元素，
     // 软导航后残留会让 60vh 页面在 banner 底部露出箭头；按目标页有无进行增删
     var fromArrow = doc.querySelector('#banner .scroll-down-bar');
@@ -143,6 +163,35 @@
         var nb = doc.getElementById('board');
         if (!nb) throw new Error('no board in response');
         if (!board) throw new Error('no current board');
+        // 同步 #board 的外层父链：文章页的 #board 外层是
+        // .container-fluid>.row>.col-lg-8>#board-ctn（窄列），非文章页是
+        // .container.nopadding-x-md（全宽）。软导航只换 innerHTML 会让「从文章页
+        // 整页加载后点导航回首页」时，首页等内容残留塞在文章页窄列里，导致整页变小。
+        // 这里把 #board 节点整体移入「目标页的外层容器」并用它替换当前旧外层链。
+        var curMain = board.closest('main');
+        if (curMain && nb.parentNode && nb.parentNode !== curMain) {
+          // 目标页 #board 的祖先链（紧邻父级 → main 直接子），逐层浅克隆（保留 class/style）
+          var chain = [];
+          var p = nb.parentNode;
+          while (p && p.tagName !== 'MAIN' && p.parentNode && p !== curMain) {
+            chain.unshift(p.cloneNode(false));
+            p = p.parentNode;
+          }
+          if (chain.length) {
+            // 当前 #board 旧外层链的根（main 的直接子节点）
+            var curOuter = board;
+            while (curOuter.parentNode && curOuter.parentNode !== curMain) {
+              curOuter = curOuter.parentNode;
+            }
+            // 从内到外组装：board → chain[0] → … → chain[last]，再整体替换旧外层链
+            var inner = board;
+            for (var ci = 0; ci < chain.length; ci++) {
+              chain[ci].appendChild(inner);
+              inner = chain[ci];
+            }
+            curMain.replaceChild(inner, curOuter);
+          }
+        }
         // 只换正文；banner 与 WebGL canvas 原样保留，动画不中断
         board.innerHTML = nb.innerHTML;
         // innerHTML 不会执行新内容里的 <script>，重建执行，否则依赖 JS 的页面
@@ -175,8 +224,12 @@
         board.classList.remove('softnav-in');
         void board.offsetWidth; // 重启动画
         board.classList.add('softnav-in');
-        if (push) history.pushState({ softnav: true }, '', url);
-        var canvasAlive = document.getElementById('cloud-sea-canvas') ? 'canvas-alive' : 'canvas-gone';
+        if (push) {
+          history.pushState({ softnav: true }, '', url);
+          lastKey = locKey(); // 软导航换页后更新基准，供 popstate 区分纯 hash 变化
+        }
+        var canvasAlive = (document.getElementById('azure-sea-canvas') ||
+                           document.getElementById('cloud-sea-canvas')) ? 'canvas-alive' : 'canvas-gone';
         console.log('[soft-nav] loaded ' + url + ' (' + canvasAlive + ')');
         document.dispatchEvent(new CustomEvent('softnav:loaded', { detail: { url: url } }));
       })
@@ -218,6 +271,11 @@
 
     // 前进/后退
     window.addEventListener('popstate', function () {
+      var key = locKey();
+      // 纯 hash 变化（目录锚点跳转、页内 #xxx）：不是换页，交给浏览器原生锚点滚动，
+      // 千万别 reload——否则文章页点目录会跳一下就被拉回顶部。
+      if (key === lastKey) return;
+      lastKey = key;
       if (POST_RE.test(location.pathname)) { window.location.reload(); return; }
       softLoad(location.href, false);
     });

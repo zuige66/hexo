@@ -1,0 +1,34 @@
+name = "my-comments"
+main = "src/index.js"
+compatibility_date = "2026-11-24"
+
+# ↓↓↓ 使用前把下面 3 处占位值改成你自己的 ↓↓↓
+# D1 数据库：部署前把 database_id 换成你自己的
+# 创建命令：npx wrangler d1 create my-comments
+[[d1_databases]]
+binding = "DB"
+database_name = "my-comments"
+database_id = ""   # 填 npx wrangler d1 create 输出的 id
+
+[vars]
+# 允许跨域的来源（你的博客域名）。多个用英文逗号分隔，不要写尾部斜杠。
+ALLOWED_ORIGINS = "https://example.com"
+# 每 10 分钟同一 IP 最多提交几条评论
+RATE_LIMIT = "5"
+# 单条评论最大字数
+MAX_CONTENT_LENGTH = "2000"
+
+# 敏感信息不要写在这里，用命令设置：
+#   npx wrangler secret put TURNSTILE_SECRET   （Cloudflare Turnstile 密钥）
+#   npx wrangler secret put MODERATION_TOKEN   （可选：管理端令牌，用于删除/过滤评论）
+
+# 国内 workers.dev 不可达：绑定自定义域名走 CF 国内可达线路。
+# 主 route 推荐用同域 /api/*（前端 cf_comments.api 填 /api），避开新子域 DNS 滞后与 CORS。
+[[routes]]
+pattern = "example.com/api/*"
+zone_name = "example.com"
+
+# 备用 route：独立子域（不需要可删除下面两行）
+[[routes]]
+pattern = "comments.example.com/*"
+zone_name = "example.com"
