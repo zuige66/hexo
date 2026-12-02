@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="760" height="430" rx="14" fill="#f5f7fa"/>
+  <text x="380" y="34" text-anchor="middle" font-size="18" font-weight="600" fill="#1f2937">内存只认一条的排查路径</text>
+  <g font-size="14" fill="#1f2937">
+    <rect x="235" y="54" width="290" height="46" rx="9" fill="#ffffff" stroke="#93a4b8" stroke-width="1.5"/>
+    <text x="380" y="83" text-anchor="middle">开机后 free -h 只看到 4GB，实际装了 8GB</text>
+
+    <rect x="235" y="128" width="290" height="46" rx="9" fill="#ffffff" stroke="#93a4b8" stroke-width="1.5"/>
+    <text x="380" y="150" text-anchor="middle" font-weight="600">软件层确认</text>
+    <text x="380" y="167" text-anchor="middle" font-size="12" fill="#4b5563">sudo dmidecode -t 17</text>
+
+    <rect x="235" y="202" width="290" height="46" rx="9" fill="#ffffff" stroke="#93a4b8" stroke-width="1.5"/>
+    <text x="380" y="224" text-anchor="middle" font-weight="600">看到三个槽位显示 No Module Installed</text>
+    <text x="380" y="241" text-anchor="middle" font-size="12" fill="#4b5563">BIOS 自检没读到 SPD，问题在物理层</text>
+
+    <rect x="235" y="276" width="290" height="46" rx="9" fill="#eaf4fb" stroke="#5b9ac4" stroke-width="1.5"/>
+    <text x="380" y="298" text-anchor="middle" font-weight="600">断电取出内存条</text>
+    <text x="380" y="315" text-anchor="middle" font-size="12" fill="#4b5563">橡皮擦擦金手指两面，重新插紧卡扣</text>
+
+    <rect x="135" y="350" width="230" height="56" rx="9" fill="#ffffff" stroke="#93a4b8" stroke-width="1.5"/>
+    <text x="250" y="374" text-anchor="middle" font-weight="600">验证通过</text>
+    <text x="250" y="393" text-anchor="middle" font-size="12" fill="#4b5563">两条 4GB 都被识别，总容量约 8GB</text>
+
+    <rect x="395" y="350" width="230" height="56" rx="9" fill="#fff5e6" stroke="#d9a441" stroke-width="1.5"/>
+    <text x="510" y="374" text-anchor="middle" font-weight="600">仍然只认一条</text>
+    <text x="510" y="393" text-anchor="middle" font-size="12" fill="#4b5563">单条轮换、互换槽位做交叉测试</text>
+  </g>
+  <g stroke="#64748b" stroke-width="1.8" fill="none">
+    <path d="M380 100 L380 124" marker-end="url(#ar2)"/>
+    <path d="M380 174 L380 198" marker-end="url(#ar2)"/>
+    <path d="M380 248 L380 272" marker-end="url(#ar2)"/>
+    <path d="M330 322 L260 346" marker-end="url(#ar2)"/>
+    <path d="M430 322 L500 346" marker-end="url(#ar2)"/>
+  </g>
+  <text x="300" y="338" text-anchor="middle" font-size="11" fill="#6b7280">是</text>
+  <text x="462" y="338" text-anchor="middle" font-size="11" fill="#6b7280">否</text>
+  <defs>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+</svg>
