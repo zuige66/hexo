@@ -1,7 +1,103 @@
 {
-  "generated": "2026-12-02T09:27:06.067231+00:00",
-  "total_archived": 184,
+  "generated": "2026-12-05T15:48:45.829125+00:00",
+  "total_archived": 208,
   "posts": [
+    {
+      "title": "经典AI搜索算法（其一）：当环境开始反击，从 Minimax 到 MCTS",
+      "url": "https://pureskyblog.dpdns.org/posts/ai-search-minimax-to-mcts/",
+      "date": "2026-12-04T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "经典AI搜索算法（其二）：最佳任务分配，分支限界与 A* 如何殊途同归",
+      "url": "https://pureskyblog.dpdns.org/posts/b5-optimal-task-assignment-bnb/",
+      "date": "2026-12-04T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "经典AI搜索算法（其零）：从迷宫建模到 A*",
+      "url": "https://pureskyblog.dpdns.org/posts/ai-search-formulation-to-astar/",
+      "date": "2026-12-03T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "关东煮：昆布，鲣节与一锅不能沸腾的冬夜",
+      "url": "https://pureskyblog.dpdns.org/posts/oden-dashi-and-winter/",
+      "date": "2026-12-03T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Python 数值分析（其二）：Pandas 基础操作笔记",
+      "url": "https://pureskyblog.dpdns.org/posts/post-20261203/",
+      "date": "2026-12-03T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Python 数值分析（其一）：NumPy 基础操作笔记",
+      "url": "https://pureskyblog.dpdns.org/posts/post-20261203-2/",
+      "date": "2026-12-03T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Python 数据库编程（其二）：参数化查询，SQL 注入与事务锁机制",
+      "url": "https://pureskyblog.dpdns.org/posts/post-20261202/",
+      "date": "2026-12-02T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Python 密码学编程（其五）：HMAC 原理与 hmac 标准库",
+      "url": "https://pureskyblog.dpdns.org/posts/post-20261202-10/",
+      "date": "2026-12-02T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Python 密码学编程（其六）：用 hmac 给消息和大文件做认证",
+      "url": "https://pureskyblog.dpdns.org/posts/post-20261202-11/",
+      "date": "2026-12-02T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Python 密码学编程（其七）：用 HMAC 写一套防重放的 API 签名",
+      "url": "https://pureskyblog.dpdns.org/posts/post-20261202-12/",
+      "date": "2026-12-02T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Python 数值分析（其零）：NumPy，Pandas 和 Matplotlib 怎么配合干活",
+      "url": "https://pureskyblog.dpdns.org/posts/post-20261202-13/",
+      "date": "2026-12-02T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Python 数据库编程（其三）：多表建模，外键约束与复杂查询",
+      "url": "https://pureskyblog.dpdns.org/posts/post-20261202-2/",
+      "date": "2026-12-02T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
     {
       "title": "Python 网络编程（其三）：与爱音 Agent 对接的UDP 聊天器及 Streamlit 界面",
       "url": "https://pureskyblog.dpdns.org/posts/post-20261130/",
@@ -382,102 +478,6 @@
       "title": "数据库基础（其一）：认识数据库",
       "url": "https://pureskyblog.dpdns.org/posts/post-20261112/",
       "date": "2026-11-12T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "Nginx（其四）：进一步配置文件与配置自签名证书",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261110/",
-      "date": "2026-11-10T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "Nginx（其五）：正向代理，反向代理和负载均衡",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261110-2/",
-      "date": "2026-11-10T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "力扣解题笔记：重新认识二叉树前、中、后序遍历",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261110-3/",
-      "date": "2026-11-10T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "世界 PyTorch 大会：开源 AI 社区的年度聚会",
-      "url": "https://pureskyblog.dpdns.org/posts/pytorch-conference/",
-      "date": "2026-11-10T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "给 Halo 写了个打赏插件",
-      "url": "https://www.nanzhiy.cn/archives/sAy8QKMV",
-      "date": "2026-11-09T15:11:53+00:00",
-      "name": "楠枝小笺",
-      "link": "https://www.nanzhiy.cn",
-      "avatar": "https://www.nanzhiy.cn/upload/IMG_20260412_164454.ico"
-    },
-    {
-      "title": "力扣刷题笔记：对链表进行递归操作",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261109/",
-      "date": "2026-11-09T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "Nginx（其三）：静态站点部署",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261109-3/",
-      "date": "2026-11-09T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "Two Points to the Goal: A Noise-Conditioned Mixture Density Network for Probabilistic Penalty Kick Prediction",
-      "url": "https://x1shang.top/academic/two-points-to-the-goal/",
-      "date": "2026-11-08T16:00:00+00:00",
-      "name": "x1shang-山与回响",
-      "link": "https://www.x1shang.top",
-      "avatar": "https://x1shang.top/assets/img/x1shang-avatar.webp"
-    },
-    {
-      "title": "常驻智能体：记忆只是持久状态的一小块",
-      "url": "https://pureskyblog.dpdns.org/posts/always-on-agents/",
-      "date": "2026-11-08T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "Geist 设计系统全览：Vercel 的界面语言、令牌与 74 个组件",
-      "url": "https://pureskyblog.dpdns.org/posts/geist-design-system/",
-      "date": "2026-11-08T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "Nginx（其一）：什么是 Nginx 与安装",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261108/",
-      "date": "2026-11-08T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "Nginx（其二）：进程模型和服务启停",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261108-2/",
-      "date": "2026-11-08T00:00:00+00:00",
       "name": "puresky-blog",
       "link": "https://pureskyblog.dpdns.org",
       "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
