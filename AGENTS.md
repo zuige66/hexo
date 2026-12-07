@@ -61,8 +61,9 @@ PY
 | `英语学习/markdown-guide.md` | `markdown-guide.md` | +63 / −0 | 有差异：本仓库侧多 frontmatter 与发布层内容 |
 | `英语学习/六级翻译真题精讲.md` | `2026-11-20-cet6-translation-guide.md` | +87 / −37 | 有差异：需人工融合，下次改动前先处理 |
 | `课内/校内信息.md` | `2026-12-01-campus-office-guide.md` | +8 / −6 | 有差异：疑似 frontmatter 字段不同 |
+| `英语学习/六级作文真题与模板.md` | `cet6-writing-guide.md` | 发布层差异 | 已同步：仅前言/下载区/内链改动，正文逐字一致 |
 
-注意：`source/_posts` 现有 24 篇，其中 20 篇没有 notes 源头，属于本仓库独有，**不要反向塞回笔记库**。
+注意：`source/_posts` 现有 25 篇，其中 20 篇没有 notes 源头，属于本仓库独有，**不要反向塞回笔记库**。
 
 ### 1.3 同步怎么做
 
