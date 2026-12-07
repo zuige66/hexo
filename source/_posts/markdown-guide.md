@@ -1,6 +1,7 @@
 ---
 title: Markdown 语法规则
 date: 2026-09-04
+description: Markdown 常用语法速查：标题、列表、强调、链接、图片、引用、代码块、表格与脚注的写法与常见坑。
 tags:
   - 学习
   - 笔记

@@ -102,7 +102,7 @@ PY
 ### 1.4 红线
 
 - **笔记库正文是原文，不做博客化改写**：去第二人称、博客专用排版、编号章节这类润色只在博客侧做，不回灌 notes；但**内容级**纠错与补充必须回灌，不能让两边正文长期不一致。
-- **语义型 frontmatter 两端写同一份**（2026-12-07 起）：`title` / `date` / `updated` / `description` / `tags` / `categories` 六项两边保持一致（Obsidian 的属性面板读的就是这份）；`toc` / `mathjax` / `permalink` 等主题开关只留本仓库。
+- **语义型 frontmatter 两端写同一份**（2026-12-07 起）：`title` / `date` / `updated` / `description` / `tags` / `categories` 六项两边保持一致（Obsidian 的属性面板读的就是这份）；`toc` / `mathjax` / `permalink` 等主题开关只留本仓库。**字段顺序固定**为 `title` → `date` → `updated` → `description` → `tags` → `categories` → `toc`（在 `categories` 之后），顺序不同会让 `git diff --no-index` 误报差异。
 - **不带分叉动笔**：探测发现两边都有未合并改动时，先融合，再改。
 - **图片不许留相对路径**：`assets/...` 必须转成 `/img/<slug>/...` 再上线。
 - 不要仅凭文件名相似就认定同源；以内容比对为准。
