@@ -15,9 +15,9 @@ toc: true
 
 ## 前言
 
-　　这台旧机终于基本能用了。整个过程没什么高深技术，全是硬件老、驱动缺、断电、补包这些琐碎事堆在一起，一个接一个地冒。趁着还记得清，把顺序理顺记下来，下次再碰到同样的问题不用从零查起。
+![装完系统后的桌面](/img/old-pc-linux-troubleshooting/desktop.jpg)
 
-![图吧工具箱识别出的硬件信息](/img/old-pc-linux-troubleshooting/hardware.jpg)
+　　这台旧机终于基本能用了。整个过程没什么高深技术，全是硬件老、驱动缺、断电、补包这些琐碎事堆在一起，一个接一个地冒。趁着还记得清，把顺序理顺记下来，下次再碰到同样的问题不用从零查起。
 
 ## 一、配置：一台 FM2+ 时代的机器
 
@@ -31,6 +31,8 @@ toc: true
 | 系统 | Win10 IoT Enterprise LTSC 2021 | 原 Windows 侧；Linux 侧壁纸是 Ubuntu 22.04 的默认水母图，推测装的是 Ubuntu 22.04 |
 
 　　图里 Windows 侧的显卡一栏显示「Microsoft 基本显示适配器」，也就是 APU 核显当时只挂着微软的基础驱动，没装 AMD 的正式驱动。这个细节和后面「显示有问题」是连着的。
+
+![图吧工具箱识别出的硬件信息](/img/old-pc-linux-troubleshooting/hardware.jpg)
 
 ## 二、显示异常：换到 Linux 反而好了
 
@@ -116,5 +118,3 @@ sudo snap install gnome-42-2204
 - **没网就先用 USB 共享**：能上网才有搜文档、下驱动、问 agent 的可能。
 
 　　这台机器现在能上网、能开网页、能跑终端，作为一台旧机，已经够用了。
-
-![装完系统后的桌面](/img/old-pc-linux-troubleshooting/desktop.jpg)
