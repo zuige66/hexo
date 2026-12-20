@@ -1,7 +1,63 @@
 {
-  "generated": "2026-12-07T16:01:39.333379+00:00",
-  "total_archived": 208,
+  "generated": "2026-12-20T13:43:31.429659+00:00",
+  "total_archived": 233,
   "posts": [
+    {
+      "title": "四个月没发新版本了，其实我把 Live Photo Box 重做了一遍",
+      "url": "https://lengxiqwq.com/posts/%E5%9B%9B%E4%B8%AA%E6%9C%88%E6%B2%A1%E5%8F%91%E6%96%B0%E7%89%88%E6%9C%AC%E4%BA%86%E5%85%B6%E5%AE%9E%E6%88%91%E6%8A%8A-live-photo-box-%E9%87%8D%E5%81%9A%E4%BA%86%E4%B8%80%E9%81%8D/",
+      "date": "2026-12-11T18:30:00+00:00",
+      "name": "冷汐的杂货铺",
+      "link": "https://lengxiqwq.com",
+      "avatar": "https://weavatar.com/avatar/52f243e67ccc2293d68c6f33db3f4083?s=640"
+    },
+    {
+      "title": "Playlist Out 又更新了，这次连网站都重新折腾了一遍",
+      "url": "https://lengxiqwq.com/posts/playlist-out-%E5%8F%88%E6%9B%B4%E6%96%B0%E4%BA%86%E8%BF%99%E6%AC%A1%E8%BF%9E%E7%BD%91%E7%AB%99%E9%83%BD%E9%87%8D%E6%96%B0%E6%8A%98%E8%85%BE%E4%BA%86%E4%B8%80%E9%81%8D/",
+      "date": "2026-12-11T12:08:00+00:00",
+      "name": "冷汐的杂货铺",
+      "link": "https://lengxiqwq.com",
+      "avatar": "https://weavatar.com/avatar/52f243e67ccc2293d68c6f33db3f4083?s=640"
+    },
+    {
+      "title": "Allowing AI Without Outsourcing Thinking: A Case for Conditional Use in Engineering Education",
+      "url": "https://x1shang.top/articles/allowing-ai-without-outsourcing-thinking/",
+      "date": "2026-12-09T16:00:00+00:00",
+      "name": "x1shang-山与回响",
+      "link": "https://www.x1shang.top",
+      "avatar": "https://x1shang.top/assets/img/x1shang-avatar.webp"
+    },
+    {
+      "title": "Agent 记忆系统：分层架构设计与 Claude 最新记忆机制",
+      "url": "https://tblog.mmzhiku.xyz/posts/ai-agent-memory-systems/",
+      "date": "2026-12-08T00:00:00+00:00",
+      "name": "MmzMing的知识库",
+      "link": "https://tblog.mmzhiku.xyz",
+      "avatar": "https://i.stardots.io/784774835/StarDots-2026052116374135506.jpg"
+    },
+    {
+      "title": "缓存与效果的极限拉扯：从MHA、MQA、GQA到MLA",
+      "url": "https://tblog.mmzhiku.xyz/posts/ai-attention-kv-cache-evolution/",
+      "date": "2026-12-07T00:00:00+00:00",
+      "name": "MmzMing的知识库",
+      "link": "https://tblog.mmzhiku.xyz",
+      "avatar": "https://i.stardots.io/784774835/StarDots-2026052116374135506.jpg"
+    },
+    {
+      "title": "Transformer 拆解：从架构原理到推理系统",
+      "url": "https://tblog.mmzhiku.xyz/posts/ai-transformer-evolution/",
+      "date": "2026-12-07T00:00:00+00:00",
+      "name": "MmzMing的知识库",
+      "link": "https://tblog.mmzhiku.xyz",
+      "avatar": "https://i.stardots.io/784774835/StarDots-2026052116374135506.jpg"
+    },
+    {
+      "title": "经典AI搜索算法（其三）：深度学习时代，搜索去哪儿了？",
+      "url": "https://pureskyblog.dpdns.org/posts/ai-search-modern-applications/",
+      "date": "2026-12-05T00:00:00+00:00",
+      "name": "puresky-blog",
+      "link": "https://pureskyblog.dpdns.org",
+      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
     {
       "title": "经典AI搜索算法（其一）：当环境开始反击，从 Minimax 到 MCTS",
       "url": "https://pureskyblog.dpdns.org/posts/ai-search-minimax-to-mcts/",
@@ -17,6 +73,14 @@
       "name": "puresky-blog",
       "link": "https://pureskyblog.dpdns.org",
       "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "How Students Can Respond to the Rising Costs of Electronic Devices",
+      "url": "https://x1shang.top/articles/rising-costs-of-electronic-devices/",
+      "date": "2026-12-03T16:00:00+00:00",
+      "name": "x1shang-山与回响",
+      "link": "https://www.x1shang.top",
+      "avatar": "https://x1shang.top/assets/img/x1shang-avatar.webp"
     },
     {
       "title": "经典AI搜索算法（其零）：从迷宫建模到 A*",
@@ -97,6 +161,14 @@
       "name": "puresky-blog",
       "link": "https://pureskyblog.dpdns.org",
       "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
+    },
+    {
+      "title": "Afilmory项目 部署到 CF：R2 存图 + 静态部署",
+      "url": "https://tblog.mmzhiku.xyz/posts/others-afilmory-cloudflare-pages-deployment/",
+      "date": "2026-12-01T00:00:00+00:00",
+      "name": "MmzMing的知识库",
+      "link": "https://tblog.mmzhiku.xyz",
+      "avatar": "https://i.stardots.io/784774835/StarDots-2026052116374135506.jpg"
     },
     {
       "title": "Python 网络编程（其三）：与爱音 Agent 对接的UDP 聊天器及 Streamlit 界面",
@@ -203,8 +275,40 @@
       "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1323860289&s=640"
     },
     {
+      "title": "从平台托管到自建 VPS：用 GitHub Actions 构建并部署 Firefly",
+      "url": "https://tblog.amamo.top/posts/github-actions-deploy-vps/",
+      "date": "2026-11-27T00:00:00+00:00",
+      "name": "年华",
+      "link": "https://blog.amamo.top",
+      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1323860289&s=640"
+    },
+    {
+      "title": "Entering My College Life: Constants Amid All Differences",
+      "url": "https://x1shang.top/articles/entering-my-college-life/",
+      "date": "2026-11-26T16:00:00+00:00",
+      "name": "x1shang-山与回响",
+      "link": "https://www.x1shang.top",
+      "avatar": "https://x1shang.top/assets/img/x1shang-avatar.webp"
+    },
+    {
+      "title": "Last Pickup, 2:17 a.m.",
+      "url": "https://x1shang.top/articles/last-pickup-217-am/",
+      "date": "2026-11-26T16:00:00+00:00",
+      "name": "x1shang-山与回响",
+      "link": "https://www.x1shang.top",
+      "avatar": "https://x1shang.top/assets/img/x1shang-avatar.webp"
+    },
+    {
       "title": "一次移动端可用性排查：从点不动的底栏到 Swup 静默失败",
       "url": "https://blog.amamo.top/posts/firefly-mobile-sidebar-swup-fixes/",
+      "date": "2026-11-26T00:00:00+00:00",
+      "name": "年华",
+      "link": "https://blog.amamo.top",
+      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1323860289&s=640"
+    },
+    {
+      "title": "一次移动端可用性排查：从点不动的底栏到 Swup 静默失败",
+      "url": "https://tblog.amamo.top/posts/firefly-mobile-sidebar-swup-fixes/",
       "date": "2026-11-26T00:00:00+00:00",
       "name": "年华",
       "link": "https://blog.amamo.top",
@@ -374,110 +478,6 @@
       "title": "逆波兰表达式",
       "url": "https://pureskyblog.dpdns.org/posts/post-20261116-2/",
       "date": "2026-11-16T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "koffi 在 Alpine 上直接 abort：一次 musl 预编译排查",
-      "url": "https://blog.amamo.top/posts/koffi-musl-alpine-abort/",
-      "date": "2026-11-15T00:00:00+00:00",
-      "name": "年华",
-      "link": "https://blog.amamo.top",
-      "avatar": "https://q1.qlogo.cn/g?b=qq&nk=1323860289&s=640"
-    },
-    {
-      "title": "Amuse：把画面、文字和现成音乐变成和弦的 AI 写歌伙伴",
-      "url": "https://pureskyblog.dpdns.org/posts/amuse/",
-      "date": "2026-11-15T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "Concordia：生成式智能体建模，靠游戏主持人把语言动作落成现实",
-      "url": "https://pureskyblog.dpdns.org/posts/concordia/",
-      "date": "2026-11-15T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "力扣解题笔记：将你的链表复制到数组里面",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261115/",
-      "date": "2026-11-15T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "从人设到个性化：角色扮演语言智能体综述",
-      "url": "https://pureskyblog.dpdns.org/posts/rpla-survey/",
-      "date": "2026-11-15T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "面向人机交互的 18 条设计指南：从 150 条建议到一张可检验的表",
-      "url": "https://pureskyblog.dpdns.org/posts/amershi-guidelines/",
-      "date": "2026-11-14T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "要怎么最轮椅地理解四大链表指针操作核心形式",
-      "url": "https://pureskyblog.dpdns.org/posts/linked-list-pointer-forms/",
-      "date": "2026-11-14T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "力扣解题笔记：虚拟头节点真的非要不可吗？",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261114/",
-      "date": "2026-11-14T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "靠梦想还是靠计划：CHI 投稿的五个写作建议",
-      "url": "https://pureskyblog.dpdns.org/posts/chi-submission-tips/",
-      "date": "2026-11-13T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "要怎么在数据结构期末从 Java 切到 C++",
-      "url": "https://pureskyblog.dpdns.org/posts/java-to-cpp-dsa-exam/",
-      "date": "2026-11-13T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "力扣解题笔记：求一棵树的节点数",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261113/",
-      "date": "2026-11-13T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "HCI 的七种研究贡献类型：一篇论文到底贡献了什么",
-      "url": "https://pureskyblog.dpdns.org/posts/research-contribution-types/",
-      "date": "2026-11-13T00:00:00+00:00",
-      "name": "puresky-blog",
-      "link": "https://pureskyblog.dpdns.org",
-      "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
-    },
-    {
-      "title": "数据库基础（其一）：认识数据库",
-      "url": "https://pureskyblog.dpdns.org/posts/post-20261112/",
-      "date": "2026-11-12T00:00:00+00:00",
       "name": "puresky-blog",
       "link": "https://pureskyblog.dpdns.org",
       "avatar": "https://avatars.githubusercontent.com/u/232055116?v=4"
